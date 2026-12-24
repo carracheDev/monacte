@@ -30,7 +30,7 @@ export default function AgentLayout({ children }: { children: React.ReactNode })
         {links.map(([href, label, Icon]) => <Link key={href} href={href} className="grid place-items-center px-2 py-1 text-[10px] font-bold text-slate-600"><Icon size={19} /><span>{label}</span></Link>)}
       </nav>
       <div className="min-w-0">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-5 py-3 md:px-10">
+        <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-5 py-3 md:px-10">
           <div className="flex flex-wrap gap-5 text-sm font-bold">
             <Link href="/suivi" className="text-violet-800">Espace usager</Link>
             <Link href="/agent" className="text-violet-800">Espace agent</Link>
