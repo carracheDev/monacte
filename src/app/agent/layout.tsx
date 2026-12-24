@@ -15,8 +15,8 @@ export default function AgentLayout({ children }: { children: React.ReactNode })
     ["/agent/parametres", "Paramètres", Settings],
   ] as const;
   return (
-    <div className="min-h-screen bg-slate-50">
-      <aside className="fixed left-0 top-8 bottom-0 z-20 hidden w-[250px] border-r border-indigo-950 bg-[#1E1B4B] px-10 py-3 lg:block">
+    <div className="min-h-screen bg-slate-50 lg:grid lg:grid-cols-[250px_minmax(0,1fr)]">
+      <aside className="sticky top-0 hidden h-screen self-start overflow-y-auto border-r border-indigo-950 bg-[#1E1B4B] px-10 py-3 lg:block">
         <Link href="/agent" className="text-[26px] font-bold text-white">MonActe</Link>
         <nav className="mt-10 grid gap-2" aria-label="Navigation agent">
           {links.map(([href, label, Icon]) => (
@@ -29,15 +29,17 @@ export default function AgentLayout({ children }: { children: React.ReactNode })
       <nav className="fixed bottom-0 left-0 right-0 z-30 flex justify-around border-t border-slate-200 bg-white p-2 lg:hidden" aria-label="Navigation agent mobile">
         {links.map(([href, label, Icon]) => <Link key={href} href={href} className="grid place-items-center px-2 py-1 text-[10px] font-bold text-slate-600"><Icon size={19} /><span>{label}</span></Link>)}
       </nav>
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-5 py-3 lg:ml-[250px] md:px-10">
-        <div className="flex flex-wrap gap-5 text-sm font-bold">
-          <Link href="/suivi" className="text-violet-800">Espace usager</Link>
-          <Link href="/agent" className="text-violet-800">Espace agent</Link>
-          <Link href="/recruteur" className="text-violet-800">Visite recruteur</Link>
+      <div className="min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-5 py-3 md:px-10">
+          <div className="flex flex-wrap gap-5 text-sm font-bold">
+            <Link href="/suivi" className="text-violet-800">Espace usager</Link>
+            <Link href="/agent" className="text-violet-800">Espace agent</Link>
+            <Link href="/recruteur" className="text-violet-800">Visite recruteur</Link>
+          </div>
+          <DemoResetButton />
         </div>
-        <DemoResetButton />
+        <main>{children}</main>
       </div>
-      <main className="lg:ml-[250px]">{children}</main>
     </div>
   );
 }
