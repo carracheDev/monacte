@@ -72,4 +72,4 @@ npm run build
 
 ## Auteur
 
-**[Votre nom]** · [LinkedIn](URL_DE_VOTRE_PROFIL) · [Portfolio](URL_DE_VOTRE_PORTFOLIO)
+**SODJINO J. Carrache** · [LinkedIn](URL_DE_VOTRE_PROFIL) · [Portfolio](URL_DE_VOTRE_PORTFOLIO)
